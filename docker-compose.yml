@@ -1,0 +1,36 @@
+# 인스턴스 두 대가 같은 대기열을 나눠 쓰는 환경.
+# 한쪽을 내렸다 올리면서 유실이 생기는지 확인하는 용도다.
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  pod-a:
+    build: ./lease-queue-demo
+    environment:
+      INSTANCE_ID: pod-a
+      REDIS_HOST: redis
+    ports:
+      - "8081:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+    stop_grace_period: 45s
+
+  pod-b:
+    build: ./lease-queue-demo
+    environment:
+      INSTANCE_ID: pod-b
+      REDIS_HOST: redis
+    ports:
+      - "8082:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+    stop_grace_period: 45s

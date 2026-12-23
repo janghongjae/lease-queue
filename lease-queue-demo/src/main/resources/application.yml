@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: lease-queue-demo
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  lifecycle:
+    # 종료 신호를 받은 뒤 소비 루프가 선점분을 반환할 시간을 확보한다.
+    timeout-per-shutdown-phase: 40s
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+lease-queue:
+  queues:
+    - review
+  lease-duration: 30s
+  heartbeat-interval: 10s
+  claim-batch-size: 32
+  shutdown-grace: 30s
+
+logging:
+  level:
+    io.github.hjjang.leasequeue: INFO
