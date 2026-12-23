@@ -44,7 +44,7 @@ public class DemoController {
      */
     @PostMapping("/batches")
     public ResponseEntity<Map<String, Object>> submit(
-            @RequestParam(defaultValue = "500") int size,
+            @RequestParam(name = "size", defaultValue = "500") int size,
             @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
 
         String requestId = idempotencyKey != null ? idempotencyKey : UUID.randomUUID().toString();
@@ -67,7 +67,7 @@ public class DemoController {
     }
 
     @GetMapping("/batches/{batchId}")
-    public Map<String, Object> batchStatus(@PathVariable String batchId) {
+    public Map<String, Object> batchStatus(@PathVariable("batchId") String batchId) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("batchId", batchId);
         body.put("remaining", queue.remainingCount(QUEUE, batchId));

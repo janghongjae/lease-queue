@@ -22,6 +22,8 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>21</maven.compiler.source>
     <maven.compiler.target>21</maven.compiler.target>
+    <!-- 스프링이 파라미터 이름을 읽을 수 있도록 유지한다. -->
+    <maven.compiler.parameters>true</maven.compiler.parameters>
     <spring-boot.version>3.5.0</spring-boot.version>
     <testcontainers.version>1.21.3</testcontainers.version>
   </properties>

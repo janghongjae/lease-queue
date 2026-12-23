@@ -4,7 +4,8 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      # 로컬에 Redis가 떠 있어도 부딪히지 않도록 호스트 포트를 비켜 둔다.
+      - "16379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 2s
